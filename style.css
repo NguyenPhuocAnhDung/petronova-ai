@@ -139,6 +139,37 @@ html[data-motion=off] .hero svg{translate:none!important}
 #pnInk{position:absolute;left:0;bottom:0;width:1px;height:3px;opacity:0;transform-origin:left;background:#70f0c4;pointer-events:none}
 
 body{overflow-x:clip}#pnInk{position:fixed;top:62px;bottom:auto}@media(max-width:810px){#pnInk{display:none}}
+.noPrices :is(#prices,#series,#cards,#risk,#audit,#pulseDesk){display:none!important}
+#balance{padding:clamp(16px,3vw,36px);margin:24px auto}
+#balance h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.035em;margin:5px 0}
+.balanceGrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:24px;align-items:start;margin:26px 0}
+.balanceFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#balance label{font-size:14px;font-weight:600}
+#balance :is(textarea,input,select){width:100%;min-width:0;display:block;padding:11px;border:1px solid #b6cdc6;border-radius:9px;background:#f8fbfa;color:#103e33;font-size:15px;margin-top:6px}
+#balance textarea{white-space:pre;overflow:auto;resize:vertical}
+#balance aside{background:#073e35;color:white;border-radius:18px;padding:24px}
+#balance aside small{color:#88f1ca;font-weight:650}
+#balance aside h3{font-size:23px;color:white;letter-spacing:-.02em;margin:10px 0}
+#balance aside p{color:#dbf3ea}
+#balance button{margin-top:14px;display:block}
+#balance form small{display:block;color:#49625a;margin-top:8px}
+.balColumns{font-size:14px;font-weight:650;color:#105d4a}
+#balApply{background:#bdfd87;color:#123e31}
+#balDetail .scroll{overflow:auto}
+#balDetail table{white-space:nowrap}
+@media(max-width:850px){.balanceGrid{grid-template-columns:minmax(0,1fr)}.balanceFields{grid-template-columns:1fr}}
+@media(min-width:811px) and (max-width:1160px){#navLinks{gap:10px;font-size:13px}}
+#balance,#upload{width:100%;min-width:0;max-width:100%}
+#balance :is(.balanceGrid,form,aside,#balDetail),.mapBox,.mapArea,.mapFields,.mapFields label{min-width:0;max-width:100%}
+#balDetail .scroll,.mapBox .scroll{width:100%;max-width:100%;overflow-x:auto}
+.mapFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:10px;margin:10px 0}
+.mapBox :is(select,input,textarea){box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;padding:9px;border-radius:8px;border:1px solid #a9c8c0}
+.mapBox summary{cursor:pointer;margin:12px 0;color:#08604c}
+.mapBox small{display:block;margin-top:10px}
+.mapBox table{white-space:nowrap}
+#buyRef p{margin:7px 0}
+#buySide:has(#buyTerm){position:static}
+#balanceForm>label{display:block;margin-top:18px}
 #supply{background:none;padding:0;border:0;box-shadow:none;margin-top:25px}
 #ops,#buyDecision,#buyResult{scroll-margin-top:100px}
 .buyIntro small,#buyState{font-weight:750;letter-spacing:1.6px;color:#096753;font-size:12px}
