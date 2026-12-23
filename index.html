@@ -1,10 +1,39 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><title>PetroNova AI · Giá nhiên liệu</title><link rel="stylesheet" href="./style.css"></head>
-<body id="home"><header><nav aria-label="Điều hướng chính"><a class="brand" href="#home" aria-label="PetroNova AI · Về trang chủ"><b><svg width="32" height="35" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1C16 8 3 15 3 24a14 14 0 0 0 28 0C31 15 18 8 17 1" fill="#68ebbe"/><path d="M7 26l7-7 5 4 7-9" fill="none" stroke="#073b35" stroke-width="3"/></svg>PetroNova <em>AI</em></b></a><button type="button" aria-expanded="false" aria-controls="navLinks" id="navToggle">Menu <span aria-hidden="true">☰</span></button><div id="navLinks"><a href="#prices">Giá</a><a href="#supply">Lịch nhập</a><a href="#audit">Sai số</a><a href="#risk">Tồn kho</a><a href="#about">Nguồn</a></div></nav><div id="reading" aria-hidden="true"></div></header>
-<main><div class="line"><div><small id="source">DÙNG THỬ · GIÁ GIẢ LẬP</small><h1 tabindex="-1">Phân tích giá xăng dầu</h1><p id="range"></p></div><div class="actions"><label>Kịch bản giả lập <select id="scenario"><option value="0">Cơ sở</option><option value="1">Giá tăng</option><option value="2">Giá giảm</option></select></label></div></div>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><title>PetroNova AI · Giá nhiên liệu</title><link rel="stylesheet" href="./style.css"></head>
+<body id="home"><header><nav aria-label="Điều hướng chính"><a class="brand" href="#home" aria-label="PetroNova AI · Về trang chủ"><b><svg width="32" height="35" viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1C16 8 3 15 3 24a14 14 0 0 0 28 0C31 15 18 8 17 1" fill="#68ebbe"/><path d="M7 26l7-7 5 4 7-9" fill="none" stroke="#073b35" stroke-width="3"/></svg>PetroNova <em>AI</em></b></a><button type="button" aria-expanded="false" aria-controls="navLinks" id="navToggle">Menu <span aria-hidden="true">☰</span></button><div id="navLinks"><a href="#home">Tổng quan</a><a href="#prices">Dự báo</a><a href="#supply">Lịch nhập</a><a href="#audit">Sai số</a><a href="#risk">Tồn kho</a><a href="#about">Nguồn</a></div></nav><div id="reading" aria-hidden="true"></div></header>
+<main>
+<div id="overview">
+<div class="hero">
+<div><small>GREENOVA 2027 &nbsp; / &nbsp; PETRONOVA AI</small>
+<h2>Đón đầu biến động<br><em>giá xăng dầu</em></h2>
+<p>So sánh dự báo của Omni-GUMNet và CREM-SSM với giá từng phiên. Kiểm tra tác động đến tồn kho trước khi lập lịch nhập hàng.</p>
+<a class="explore" href="#prices">Xem dự báo &nbsp; ↗</a></div>
+<svg viewBox="0 0 460 290" aria-hidden="true">
+<defs>
+<linearGradient id="steel"><stop stop-color="#83dec1"/><stop offset=".38" stop-color="#468f82"/><stop offset="1" stop-color="#073832"/></linearGradient>
+<pattern id="mesh" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" stroke="#8eeec0" fill="none" opacity=".27"/></pattern>
+<pattern id="rail" width="25" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L25 24M25 0L0 24M0 0V24" stroke="#7dd9ba" fill="none"/></pattern></defs>
+<circle cx="228" cy="144" r="139" fill="url(#mesh)" stroke="#85eccc" stroke-opacity=".25"/>
+<g fill="url(#steel)" stroke="#87cbb7" stroke-width="1.1">
+<path d="M147 216V101Q153 90 159 101V216M188 218V68Q197 56 206 68V218M269 216V121Q277 107 285 121V216M341 218L348 89H355L361 218"/>
+<path d="M132 217V115H213V217ZM255 216V142H303V216Z" fill="url(#rail)"/>
+<path d="M130 114H216M130 137H216M130 161H216M130 185H216M250 142H307M250 166H307M250 190H307M343 118H359M343 126H359M344 134H358"/>
+<path d="M32 220V171L83 156L134 171V220Q80 236 32 220M293 231V181L351 164L409 181V231Q351 246 293 231"/>
+<path d="M32 171Q83 187 134 171M293 181Q351 197 409 181M32 196Q83 212 134 196M293 207Q351 223 409 207M179 233V188Q226 171 273 188V233Q226 251 179 233"/>
+<ellipse cx="226" cy="188" rx="47" ry="8" fill="#76bfac"/>
+<path d="M13 253H432M121 263H306M44 262H93M318 263H382" opacity=".42"/>
+</g>
+<path class="trace" d="M10 146L77 95L111 109L186 36L245 86L282 48L323 67L420 8" fill="none" stroke="#c8ff79" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="420" cy="8" r="6" fill="#c8ff79"/></svg>
+</div>
+<div class="routes">
+<a href="#audit"><small>01 &nbsp; / &nbsp; ĐỐI CHIẾU</small><strong>Sai số dự báo ↗</strong>So sánh MAE và RMSE theo sáu kỳ hạn.</a>
+<a href="#risk"><small>02 &nbsp; / &nbsp; MÔ PHỎNG</small><strong>Rủi ro tồn kho ↗</strong>Ước tính tổn thất nếu giá giảm.</a>
+<a href="#supply"><small>03 &nbsp; / &nbsp; KẾ HOẠCH</small><strong>Lịch nhập hàng ↗</strong>Kiểm tra ngày có nguy cơ thiếu hàng.</a>
+</div></div><div class="line"><div><small id="source">DÙNG THỬ · GIÁ GIẢ LẬP</small><h1 tabindex="-1">Phân tích giá xăng dầu</h1><p id="range"></p></div><div class="actions"><a href="https://petronova-ai-vn.onrender.com/#upload" rel="noreferrer">Chạy Excel trên Render ↗</a><label>Kịch bản giả lập <select id="scenario"><option value="0">Cơ sở</option><option value="1">Giá tăng</option><option value="2">Giá giảm</option></select></label></div></div>
 <section><b>Thử trọng số phối hợp</b><p>Ba kịch bản giá giả lập, kết quả tính sẵn bằng hai mô hình. Bản công khai không nhận tệp Excel và không cung cấp giá nghiên cứu.</p><label for="mix">Tỷ trọng Omni</label> <input type="range" min="0" max="100" step="5" value="50" id="mix"><output id="ratio"></output><p id="mixNote"></p></section>
 <div id="prices" class="line"><div id="grades"></div><div id="terms"></div></div>
 <div id="cards"></div>
-<section><div class="line"><div><h2 id="chartname"></h2><p id="sub"></p></div><div id="period"></div></div>
+<section id="series"><div class="line"><div><h2 id="chartname"></h2><p id="sub"></p></div><div id="period"></div></div>
 <div id="legend"></div><div id="plot"><canvas id="chart"></canvas><div id="tip" hidden></div></div><div class="line"><small id="amount"></small><button id="reset">Đặt lại vùng xem</button></div>
 </section>
 <section id="audit"><div class="line"><h2>Sai số theo kỳ hạn</h2><small>USD/thùng · MAE thấp hơn tốt hơn</small></div><div class="scroll"><table><thead><tr><th>Phiên</th><th>Số cặp</th><th>Omni</th><th>CREM</th><th>Phối hợp</th><th>Giữ giá</th><th>RMSE Omni</th><th>RMSE CREM</th></tr></thead><tbody id="scores"></tbody></table></div><p id="insight"></p>
