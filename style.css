@@ -82,5 +82,32 @@ main{display:flex;flex-direction:column}
  #overview{margin-top:18px}
  main>*{min-width:0}
 }
+#passage{height:4px;position:absolute;inset:auto 0 0;background:linear-gradient(90deg,#24a77e,#96ffce,#f6da83);transform-origin:left;opacity:0}
+#results{outline:none;margin-top:24px}
+#results h1{font-size:clamp(26px,3.4vw,42px);line-height:1.12;margin:12px 0}
+#results h2{margin:26px 0 6px}
+#results p{line-height:1.6;max-width:90ch;margin:12px 0}
+.summaryGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.summaryBox{background:#e8f5ed;border-radius:15px;padding:18px;color:#175243}
+.summaryBox b{display:block;font-size:30px;letter-spacing:-1px}
+.summaryBox:first-child{background:#093f36;color:white}
+.summaryBox:first-child b{color:#7ee8bf}
+#studyProduct,#measure,.key{display:flex;gap:6px;flex-wrap:wrap}
+.key{gap:16px;font-size:14px;margin:16px 0}
+.key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:#0d8765;margin-right:6px}
+.key span:nth-child(2):before,.bar[data-i="1"] i{background:#597abe}
+.key span:nth-child(3):before,.bar[data-i="2"] i{background:#c27c38}
+.groupBar{display:grid;grid-template-columns:78px 1fr;align-items:center;border-top:1px solid #e1ebe7;padding:9px 0;font-size:14px}
+.bar{display:flex;align-items:center;margin-right:60px;height:18px;font-size:12px;font-variant-numeric:tabular-nums}
+.bar i{flex:none;height:10px;border-radius:0 6px 6px 0;background:#0d8765;transform-origin:left;animation:pnBar .65s cubic-bezier(.16,.75,.25,1) both}
+.bar b{margin-left:7px}
+#studyNote{padding:14px;border-left:3px solid #228061;background:#eef6f3}
+.hero .reportLink{display:inline-block;margin:18px 4px;color:#bcffdd;font-weight:600}
+@keyframes pnBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pnDrift{50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:no-preference){.hero svg{animation:pnDrift 6s ease-in-out infinite}#series:not([hidden]) canvas{animation:pnChart .7s ease-out both}}
+@keyframes pnChart{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-width:1050px){#navLinks{gap:12px}}
+@media(max-width:680px){.summaryGrid{grid-template-columns:1fr}.summaryBox{display:flex;align-items:center;gap:15px;padding:12px}.summaryBox b{font-size:22px;min-width:65px}.groupBar{grid-template-columns:60px 1fr}.key{gap:9px;font-size:12px}}
 
 #scenario{padding:9px;border:1px solid #aecbc0;border-radius:8px;font:inherit}#ratio{font-weight:700;color:#075a46}#mix{vertical-align:middle;accent-color:#075a46;max-width:92%}
