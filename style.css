@@ -125,5 +125,65 @@ main{display:flex;flex-direction:column}
 .pnBadge b{display:block;color:white;font-size:clamp(18px,3.3vw,36px);letter-spacing:-.5px}
 @media(max-width:700px){.pnWave>svg path:last-child{opacity:.1}.pnBadge{gap:9px}}
 @media(prefers-reduced-motion:reduce){#pnScene{display:none}}
+#policy{display:block;max-width:100%;padding:10px;border:1px solid #31695c;border-radius:8px;margin:6px 0;font:inherit;color:#134437}#hybrid .summaryBox b{font-size:clamp(17px,2vw,25px)}
+#ops{border-bottom:1px solid #cae2dc;padding-bottom:24px;margin-bottom:26px}
+.opsGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin:18px 0}
+.opsGrid>*{min-width:0}
+.opInputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opInputs label{display:flex;flex-direction:column;justify-content:space-between;font-size:13px;font-weight:600;gap:4px}
+.opInputs input{min-width:0;width:100%;padding:8px}
+.opInputs input:invalid{border-color:#b7581b}
+.opBtns,.opsPick{display:flex;gap:8px;flex-wrap:wrap}
+.opBtns{margin-top:12px}
+.opPanel{background:#083f39;color:white;border-radius:20px;padding:18px}
+.opPanel small{color:#b8eddf}
+#opTime{width:100%;accent-color:#54e5aa;margin:14px 0;padding:0;cursor:pointer}
+#opPlay{color:#123b34;background:#8cebc4}
+#opIn,#opOut{opacity:.15}
+#ops .opFlow{opacity:1;animation:opFlow 1.1s linear infinite}
+#opLevel{transition:transform .42s ease}
+@keyframes opFlow{to{stroke-dashoffset:-48}}
+#opAction,#opInfo{border-radius:12px;background:#e5f4ee;padding:14px;margin:14px 0;font-weight:500}
+#opInfo{background:#f1f5f4}
+#ops .opWarn,#ops.opInvalid #opAction{color:#80431e;background:#fff0db}
+.opCurrent td{background:#c6f3df}
+#ops.opInvalid :is(.opPanel,details,#opInfo){display:none}
+@media(max-width:800px){.opsGrid{grid-template-columns:1fr}}
+@media(max-width:390px){.opInputs{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#ops .opFlow{animation:none}#opLevel{transition:none}}
+
+#pulseDesk{margin:20px 0;padding:clamp(15px,2.3vw,30px);border:1px solid #d3e4de;border-radius:22px;background:#fff;font-variant-numeric:tabular-nums}
+#pulseDesk .pdHeader,#pulseDesk .pdFooter{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#pulseDesk h2{margin:7px 0 0;color:#083d35}
+#pulseDesk p{margin:9px 0 16px;line-height:1.5}
+#pdTerm{padding:9px;background:#ecf7f3;color:#083d35;border:1px solid #bcd9cc;border-radius:9px;font:inherit}
+#pdList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#pdList button{display:grid;text-align:left;font-size:14px;gap:5px;min-width:0;border-radius:15px;padding:clamp(10px,1vw,16px);border:1px solid #d9e6e2;background:white;color:#087358;overflow-wrap:anywhere}
+#pdList button.pdFall{color:#a33e2b}
+#pdList button:hover,#pdList button[aria-pressed=true]{background:#f1fbf6;box-shadow:inset 0 0 0 1px #10725d;border-color:#10725d}
+#pdList button b,#pdList button strong{color:#083d35}
+#pdList button b{font-size:clamp(18px,2vw,26px)}
+#pdList svg{width:100%;overflow:visible;margin-top:6px}
+#pdFocus{border-radius:15px;padding:18px;margin:14px 0;background:#093f36;color:white;display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:15px}
+#pdFocus p,#pdFocus small{color:#b5e1d3;font-size:13px}
+#pdFocus strong{font-size:20px}
+#pdFocus .pdDotRow{display:grid;grid-template-columns:76px minmax(24px,1fr) auto;align-items:center;gap:8px;font-size:13px;margin-bottom:12px}
+.pdDotRow div{position:relative;height:3px;background:#ffffff38;border-radius:5px}
+.pdDotRow i{position:absolute;top:-4px;margin-left:-5px;width:11px;height:11px;background:#82efbd;border-radius:100%}
+.pdDotRow:nth-child(2) i{background:#87baff}
+.pdDotRow:nth-child(3) i{background:#ffd99b}
+#pulseDesk .pdFooter{font-size:13px;color:#426059}
+.pdFlow{stroke-dasharray:28 391}
+@media(max-width:750px){#pdList{grid-template-columns:repeat(2,minmax(0,1fr))}#pdFocus{grid-template-columns:1fr;padding:13px;gap:0}#pdList button span{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+.pdFlow{animation:pdPipe 5s linear infinite}
+.pdLamp{animation:pdBeacon 2s ease-in-out infinite alternate}
+#pdList polyline{stroke-dasharray:1500;animation:pdDraw 1.4s ease-out both}
+.pdDotRow i{animation:pdMarker .55s ease-out both}
+}
+@keyframes pdPipe{to{stroke-dashoffset:-419}}
+@keyframes pdBeacon{to{opacity:.2}}
+@keyframes pdMarker{from{left:0;opacity:.1}}
+@keyframes pdDraw{from{stroke-dashoffset:1500}to{stroke-dashoffset:0}}
 
 #scenario{padding:9px;border:1px solid #aecbc0;border-radius:8px;font:inherit}#ratio{font-weight:700;color:#075a46}#mix{vertical-align:middle;accent-color:#075a46;max-width:92%}
