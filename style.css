@@ -109,5 +109,25 @@ main{display:flex;flex-direction:column}
 @keyframes pnChart{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(max-width:1050px){#navLinks{gap:12px}}
 @media(max-width:680px){.summaryGrid{grid-template-columns:1fr}.summaryBox{display:flex;align-items:center;gap:15px;padding:12px}.summaryBox b{font-size:22px;min-width:65px}.groupBar{grid-template-columns:60px 1fr}.key{gap:9px;font-size:12px}}
+.brentStudy{margin-top:22px;padding:clamp(12px,3vw,30px);background:#f2f8f5;border:1px solid #dbe9df;border-radius:18px}
+.brentStudy h2{margin-top:8px!important}
+.brentStudy summary{cursor:pointer;font-weight:650;color:#166653}
+.brentLine{display:grid;grid-template-columns:175px 1fr;align-items:center;gap:10px;margin:12px 0;font-size:14px}
+#brentBars>strong{display:block;margin:22px 0 18px}
+@media(max-width:600px){.brentLine{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:no-preference){
+ :root{--pn-x:clamp(36px,6vw,105px)}
+ :root[data-direction=back]{--pn-x:clamp(-105px,-6vw,-36px)}
+ main{view-transition-name:pn-view}
+ ::view-transition{pointer-events:none}
+ ::view-transition-group(pn-view){animation:none}
+ ::view-transition-old(pn-view),::view-transition-new(pn-view){mix-blend-mode:normal;object-fit:contain;object-position:top left}
+ ::view-transition-old(pn-view){animation:pnExit .28s ease-in both}
+ ::view-transition-new(pn-view){animation:pnEnter .48s .09s cubic-bezier(.17,.78,.22,1) both}
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ ::view-transition-old(root){display:none}
+}
+@keyframes pnExit{to{opacity:0;transform:translateX(calc(-1 * var(--pn-x))) scale(.98)}}
+@keyframes pnEnter{from{opacity:0;transform:translateX(var(--pn-x)) scale(.98)}to{opacity:1;transform:none}}
 
 #scenario{padding:9px;border:1px solid #aecbc0;border-radius:8px;font:inherit}#ratio{font-weight:700;color:#075a46}#mix{vertical-align:middle;accent-color:#075a46;max-width:92%}
