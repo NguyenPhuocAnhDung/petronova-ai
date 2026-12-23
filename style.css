@@ -134,6 +134,28 @@ html[data-motion=on] #pnScene{display:grid}
 html[data-motion=off] *{animation:none!important;transition:none!important}
 #pnScene{z-index:10000}
 @media(max-width:430px){#motionPanel button{font-size:11px;padding:7px 9px}}
+.hero svg{transition:translate .35s ease;overflow:hidden}
+.pnVessel{animation:pnSail 13s linear infinite}
+.pnBob{animation:pnBob 2.6s ease-in-out infinite alternate;transform-origin:50px 250px}
+.pnWater{animation:pnTide 2s linear infinite}
+.pnBeacon{animation:pnBlink 1.8s ease-in-out infinite alternate}
+.pnBeacon+circle{animation-delay:-1.5s}
+.pnSweep{transform-origin:228px 144px;animation:pnRadar 9s linear infinite}
+.pnPipe{stroke-dasharray:8 12;animation:pnFlow 1.4s linear infinite}
+#pnScene[data-route=supply] .pnWave>svg path:first-child{fill:#ffd48b}
+#pnScene[data-route=prices] .pnWave>svg path:first-child{fill:#94cfff}
+#pnScene[data-route=risk] .pnWave>svg path:first-child{fill:#ff9887}
+#pnScene[data-route=audit] .pnWave>svg path:first-child{fill:#c8ff79}
+.pnWave>svg path:last-child{stroke-dasharray:12 6;animation:pnFlow 1s linear infinite}
+#vaultMeter{width:min(210px,100%);height:18px;vertical-align:middle}
+@keyframes pnSail{from{transform:translateX(-105px)}to{transform:translateX(505px)}}
+@keyframes pnBob{from{transform:translateY(-2px) rotate(-2deg)}to{transform:translateY(2px) rotate(2deg)}}
+@keyframes pnTide{to{transform:translateX(-48px)}}
+@keyframes pnFlow{to{stroke-dashoffset:-40}}
+@keyframes pnRadar{to{transform:rotate(360deg)}}
+@keyframes pnBlink{from{opacity:.16}to{opacity:1}}
+html[data-motion=off] .pnVessel{transform:translateX(260px)}
+html[data-motion=off] .hero svg{translate:none!important}
 #ops{border-bottom:1px solid #cae2dc;padding-bottom:24px;margin-bottom:26px}
 .opsGrid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin:18px 0}
 .opsGrid>*{min-width:0}
